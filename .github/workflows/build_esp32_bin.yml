@@ -16,9 +16,17 @@ jobs:
         uses: arduino/setup-arduino-cli@v2
 
       - name: Install ESP32 Core
-        run: | arduino-cli config init arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json arduino-cli core update-index arduino-cli core install esp32:esp32 
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
       - name: Compile ESP32 Firmware (.bin)
-        run: | mkdir -p build_output arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build_output FlipperESP32 
+        run: |
+          mkdir -p build_output
+          arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build_output FlipperESP32
+
       - name: Upload ESP32 BIN Artifact
         uses: actions/upload-artifact@v4
         with:
